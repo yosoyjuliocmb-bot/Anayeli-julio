@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#38006b">
+  <meta name="theme-color" content="#0a0a0a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <title>Anayeli &amp; Julio ∞ + 1</title>
   <style>
     :root {
-      --morado-oscuro: #38006b;
-      --morado-principal: #6a1b9a;
-      --morado-vivo: #8e24aa;
-      --lila-suave: #e1bee7;
-      --lila-fondo: #f3e5f5;
-      --verde-detalle: #2e7d32;
-      --verde-vivo: #43a047;
-      --verde-claro: #a5d6a7;
-      --blanco: #ffffff;
-      --texto: #2d1b36;
-      --rojo-borrar: #c62828;
+      --negro-puro: #080808;
+      --negro-oscuro: #111111;
+      --gris-tarjeta: #181818;
+      --gris-elevado: #222222;
+      --gris-borde: #333333;
+      --gris-claro: #b0b0b0;
+      --gris-suave: #888888;
+      --rojo-oscuro: #6e0d14;
+      --rojo-principal: #a61c24;
+      --rojo-vivo: #d32f2f;
+      --rojo-claro: #ef9a9a;
+      --blanco: #f2f2f2;
+      --texto: #e4e4e4;
+      --rojo-borrar: #b71c1c;
     }
 
     * {
@@ -32,7 +35,7 @@
     }
 
     body {
-      background: linear-gradient(180deg, #f3e5f5 0%, #ede7f6 55%, #e8f5e9 100%);
+      background: linear-gradient(180deg, #080808 0%, #121212 55%, #181213 100%);
       min-height: 100vh;
       color: var(--texto);
       padding-bottom: 96px;
@@ -41,7 +44,7 @@
     #pantalla-bloqueo {
       position: fixed;
       inset: 0;
-      background: linear-gradient(160deg, var(--morado-oscuro), var(--morado-principal));
+      background: linear-gradient(160deg, #050505, #171717, #2b090c);
       color: var(--blanco);
       z-index: 999;
       display: flex;
@@ -57,14 +60,14 @@
     }
 
     .caja-bloqueo {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(24, 24, 24, 0.88);
+      border: 1px solid rgba(166, 28, 36, 0.45);
       border-radius: 24px;
       padding: 28px 22px;
       width: 100%;
       max-width: 360px;
       backdrop-filter: blur(8px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
     }
 
     .caja-bloqueo h2 {
@@ -77,9 +80,9 @@
 
     .caja-bloqueo .badge-inf {
       display: inline-block;
-      background: rgba(165, 214, 167, 0.2);
-      border: 1px solid rgba(165, 214, 167, 0.45);
-      color: var(--verde-claro);
+      background: rgba(166, 28, 36, 0.22);
+      border: 1px solid rgba(211, 47, 47, 0.5);
+      color: var(--rojo-claro);
       padding: 4px 14px;
       border-radius: 16px;
       font-weight: bold;
@@ -90,19 +93,20 @@
     .caja-bloqueo p {
       font-size: 0.94rem;
       margin-bottom: 16px;
-      opacity: 0.95;
+      color: var(--gris-claro);
     }
 
     .caja-bloqueo input {
       width: 100%;
       padding: 12px;
       border-radius: 12px;
-      border: none;
+      border: 1px solid var(--gris-borde);
+      background: #101010;
       font-size: 1.15rem;
       text-align: center;
       letter-spacing: 4px;
       margin-bottom: 12px;
-      color: var(--morado-oscuro);
+      color: var(--blanco);
       font-weight: bold;
     }
 
@@ -111,29 +115,30 @@
       padding: 13px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(90deg, var(--verde-detalle), var(--verde-vivo));
+      background: linear-gradient(90deg, var(--rojo-oscuro), var(--rojo-principal));
       color: var(--blanco);
       font-size: 1rem;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
 
     .error-acceso {
-      color: #ffcdd2;
+      color: var(--rojo-claro);
       font-size: 0.85rem;
       margin-top: 10px;
       min-height: 20px;
     }
 
     header {
-      background: linear-gradient(135deg, var(--morado-oscuro), var(--morado-principal), var(--morado-vivo));
+      background: linear-gradient(135deg, #070707, #171717, #3a0b0e);
       color: var(--blanco);
       text-align: center;
       padding: 26px 16px 24px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
-      box-shadow: 0 6px 18px rgba(56, 0, 107, 0.28);
+      border-bottom: 1px solid rgba(166, 28, 36, 0.45);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.7);
       position: relative;
       overflow: hidden;
     }
@@ -142,17 +147,18 @@
       font-size: 1.85rem;
       letter-spacing: 0.5px;
       margin-bottom: 8px;
+      color: var(--blanco);
     }
 
     .simbolo {
       display: inline-block;
-      background-color: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(165, 214, 167, 0.35);
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(166, 28, 36, 0.55);
       padding: 6px 16px;
       border-radius: 20px;
       font-size: 0.92rem;
       font-weight: bold;
-      color: var(--verde-claro);
+      color: var(--rojo-claro);
       margin-bottom: 10px;
       cursor: pointer;
       user-select: none;
@@ -165,20 +171,8 @@
 
     .frase-header {
       font-size: 0.98rem;
-      opacity: 0.98;
+      color: var(--gris-claro);
       font-style: italic;
-      margin-bottom: 12px;
-      cursor: pointer;
-    }
-
-    .contador-tiempo {
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
-      color: #f1f8e9;
-      display: inline-block;
       margin-bottom: 12px;
       cursor: pointer;
     }
@@ -188,13 +182,13 @@
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .btn-pill {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--blanco);
+      border: 1px solid rgba(166, 28, 36, 0.5);
       padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -205,16 +199,17 @@
 
     .btn-pill:active {
       transform: scale(0.95);
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(166, 28, 36, 0.3);
     }
 
     #barra-editor {
       display: none;
-      background: linear-gradient(90deg, #1b5e20, #2e7d32);
-      color: white;
+      background: linear-gradient(90deg, #1a1a1a, #5c0b10);
+      color: var(--blanco);
       padding: 12px 16px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      border-bottom: 1px solid var(--rojo-principal);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.6);
     }
 
     body.modo-editor #barra-editor {
@@ -239,13 +234,13 @@
     }
 
     .btn-agregar {
-      background: #ffffff;
-      color: #1b5e20;
+      background: var(--rojo-principal);
+      color: var(--blanco);
     }
 
     .btn-salir {
-      background: rgba(255,255,255,0.2);
-      color: white;
+      background: rgba(255,255,255,0.14);
+      color: var(--blanco);
     }
 
     main {
@@ -278,43 +273,44 @@
     }
 
     h2 {
-      color: var(--morado-oscuro);
+      color: var(--blanco);
       font-size: 1.32rem;
-      border-left: 5px solid var(--verde-detalle);
+      border-left: 5px solid var(--rojo-principal);
       padding-left: 10px;
       margin: 0;
     }
 
     .contador-items {
-      background: var(--blanco);
-      color: var(--morado-principal);
+      background: var(--gris-tarjeta);
+      color: var(--gris-claro);
       font-size: 0.78rem;
       font-weight: bold;
       padding: 4px 10px;
       border-radius: 12px;
-      border: 1px solid var(--lila-suave);
+      border: 1px solid var(--gris-borde);
     }
 
     .tarjeta {
       position: relative;
-      background: var(--blanco);
+      background: var(--gris-tarjeta);
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 16px;
-      box-shadow: 0 5px 15px rgba(106, 27, 154, 0.1);
-      border-top: 4px solid var(--morado-principal);
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--gris-borde);
+      border-top: 4px solid var(--rojo-principal);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .tarjeta.destacada {
-      border-top-color: var(--verde-vivo);
-      box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.35), 0 8px 20px rgba(56, 0, 107, 0.18);
+      border-top-color: var(--rojo-vivo);
+      box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.55), 0 8px 24px rgba(0, 0, 0, 0.8);
     }
 
     .tarjeta .fecha {
       font-size: 0.78rem;
       font-weight: bold;
-      color: var(--verde-detalle);
+      color: var(--rojo-claro);
       text-transform: uppercase;
       margin-bottom: 4px;
       letter-spacing: 0.4px;
@@ -322,7 +318,7 @@
 
     .tarjeta h3 {
       font-size: 1.12rem;
-      color: var(--morado-oscuro);
+      color: var(--blanco);
       margin-bottom: 8px;
     }
 
@@ -331,6 +327,7 @@
       line-height: 1.58;
       white-space: pre-line;
       word-break: break-word;
+      color: #d6d6d6;
     }
 
     .tarjeta img, .tarjeta video {
@@ -340,7 +337,8 @@
       display: block;
       max-height: 440px;
       object-fit: cover;
-      background: #12071c;
+      background: #080808;
+      border: 1px solid var(--gris-borde);
     }
 
     .video-embed {
@@ -350,7 +348,8 @@
       margin-top: 12px;
       border-radius: 14px;
       overflow: hidden;
-      background: #12071c;
+      background: #080808;
+      border: 1px solid var(--gris-borde);
     }
 
     .video-embed iframe {
@@ -367,14 +366,14 @@
       gap: 8px;
       margin-top: 14px;
       padding-top: 10px;
-      border-top: 1px dashed #e1bee7;
+      border-top: 1px dashed var(--gris-borde);
       flex-wrap: wrap;
     }
 
     .btn-reaccion {
-      background: #f8f0fc;
-      border: 1px solid #e1bee7;
-      color: var(--morado-oscuro);
+      background: var(--gris-elevado);
+      border: 1px solid var(--gris-borde);
+      color: var(--blanco);
       border-radius: 999px;
       padding: 5px 11px;
       font-size: 0.82rem;
@@ -388,7 +387,7 @@
 
     .btn-reaccion:active {
       transform: scale(0.92);
-      background: #e1bee7;
+      background: var(--rojo-oscuro);
     }
 
     .btn-borrar {
@@ -410,19 +409,19 @@
 
     /* Estilos de la seccion de Juegos (Preguntas y Retos) */
     .tarjeta-juego {
-      background: linear-gradient(145deg, #ffffff, #fdf7ff);
+      background: linear-gradient(145deg, #181818, #1f1617);
       border-radius: 20px;
       padding: 18px;
       margin-bottom: 18px;
-      box-shadow: 0 6px 18px rgba(106, 27, 154, 0.12);
-      border: 1px solid #e1bee7;
-      border-top: 5px solid var(--morado-principal);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--gris-borde);
+      border-top: 5px solid var(--rojo-principal);
     }
 
     .tarjeta-juego.reto {
-      background: linear-gradient(145deg, #ffffff, #f3fbf4);
-      border-color: #c8e6c9;
-      border-top-color: var(--verde-vivo);
+      background: linear-gradient(145deg, #181818, #202020);
+      border-color: var(--gris-borde);
+      border-top-color: #666666;
     }
 
     .etiqueta-juego {
@@ -434,19 +433,19 @@
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
-      background: #f3e5f5;
-      color: var(--morado-principal);
+      background: rgba(166, 28, 36, 0.22);
+      color: var(--rojo-claro);
     }
 
     .tarjeta-juego.reto .etiqueta-juego {
-      background: #e8f5e9;
-      color: var(--verde-detalle);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gris-claro);
     }
 
     .texto-dinamica {
       font-size: 1.08rem;
       font-weight: 600;
-      color: var(--texto);
+      color: var(--blanco);
       line-height: 1.55;
       margin-bottom: 12px;
       min-height: 54px;
@@ -454,7 +453,7 @@
 
     .pista-romantica {
       font-size: 0.84rem;
-      color: #6a4c7a;
+      color: var(--gris-suave);
       font-style: italic;
       margin-bottom: 14px;
     }
@@ -482,30 +481,31 @@
     }
 
     .btn-juego-primario {
-      background: var(--morado-principal);
-      color: #ffffff;
+      background: var(--rojo-principal);
+      color: var(--blanco);
     }
 
     .tarjeta-juego.reto .btn-juego-primario {
-      background: var(--verde-detalle);
+      background: #383838;
+      color: var(--blanco);
     }
 
     .btn-juego-secundario {
-      background: #f3e5f5;
-      color: var(--morado-oscuro);
-      border: 1px solid #d1c4e9;
+      background: var(--gris-elevado);
+      color: var(--gris-claro);
+      border: 1px solid var(--gris-borde);
     }
 
     .marcador-pareja {
-      background: var(--blanco);
+      background: var(--gris-tarjeta);
       border-radius: 16px;
       padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border: 1px solid var(--lila-suave);
+      border: 1px solid var(--gris-borde);
       font-size: 0.86rem;
-      color: var(--morado-oscuro);
+      color: var(--gris-claro);
       font-weight: 600;
     }
 
@@ -513,23 +513,25 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.68);
+      background: rgba(0,0,0,0.82);
       z-index: 200;
       padding: 16px;
       overflow-y: auto;
     }
 
     .modal-caja {
-      background: white;
+      background: var(--gris-tarjeta);
       max-width: 480px;
       margin: 20px auto;
       border-radius: 22px;
       padding: 20px;
-      border-top: 6px solid var(--morado-principal);
+      border: 1px solid var(--gris-borde);
+      border-top: 6px solid var(--rojo-principal);
+      color: var(--blanco);
     }
 
     .modal-caja h3 {
-      color: var(--morado-oscuro);
+      color: var(--blanco);
       margin-bottom: 14px;
       font-size: 1.2rem;
     }
@@ -543,19 +545,21 @@
       font-size: 0.85rem;
       font-weight: bold;
       margin-bottom: 4px;
-      color: var(--morado-oscuro);
+      color: var(--gris-claro);
     }
 
     .campo .ayuda-campo {
       font-size: 0.76rem;
-      color: #6a4c7a;
+      color: var(--gris-suave);
       margin-top: 3px;
     }
 
     .campo input, .campo select, .campo textarea {
       width: 100%;
       padding: 10px;
-      border: 1.5px solid var(--lila-suave);
+      border: 1.5px solid var(--gris-borde);
+      background: #101010;
+      color: var(--blanco);
       border-radius: 10px;
       font-size: 0.95rem;
     }
@@ -582,13 +586,13 @@
     }
 
     .btn-guardar {
-      background: var(--morado-principal);
+      background: var(--rojo-principal);
       color: white;
     }
 
     .btn-cancelar {
-      background: #eeeeee;
-      color: #444;
+      background: #2b2b2b;
+      color: var(--gris-claro);
     }
 
     nav {
@@ -596,19 +600,19 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      background: var(--blanco);
+      background: #0d0d0d;
       display: flex;
       justify-content: space-around;
       padding: 9px 2px;
-      box-shadow: 0 -3px 12px rgba(56, 0, 107, 0.12);
-      border-top: 2px solid var(--lila-suave);
+      box-shadow: 0 -3px 16px rgba(0, 0, 0, 0.75);
+      border-top: 1px solid var(--gris-borde);
       z-index: 100;
     }
 
     nav button {
       background: none;
       border: none;
-      color: #7b6888;
+      color: var(--gris-suave);
       font-size: 0.72rem;
       font-weight: bold;
       display: flex;
@@ -622,8 +626,8 @@
     }
 
     nav button.activo {
-      color: var(--morado-principal);
-      background-color: var(--lila-fondo);
+      color: var(--rojo-claro);
+      background-color: rgba(166, 28, 36, 0.2);
       transform: translateY(-2px);
     }
 
@@ -634,7 +638,7 @@
     .estado-sync {
       text-align: center;
       font-size: 0.78rem;
-      color: var(--morado-principal);
+      color: var(--gris-suave);
       margin-bottom: 12px;
       font-weight: 600;
     }
@@ -644,14 +648,15 @@
       top: 18px;
       left: 50%;
       transform: translateX(-50%) translateY(-85px);
-      background: var(--morado-oscuro);
-      color: #fff;
+      background: #1c1c1c;
+      border: 1px solid var(--rojo-principal);
+      color: var(--blanco);
       padding: 11px 20px;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: bold;
       z-index: 1200;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
       transition: transform 0.28s ease;
       max-width: 92%;
       text-align: center;
@@ -679,7 +684,7 @@
   </style>
   <script>
     (function configurarAppInstalable() {
-      const svgIcono = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#38006b"/><circle cx="256" cy="256" r="175" fill="#6a1b9a" stroke="#a5d6a7" stroke-width="14"/><text x="256" y="290" font-family="Arial, sans-serif" font-size="135" font-weight="bold" fill="#a5d6a7" text-anchor="middle">&#8734;+1</text></svg>`;
+      const svgIcono = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0a0a0a"/><circle cx="256" cy="256" r="175" fill="#181818" stroke="#a61c24" stroke-width="14"/><text x="256" y="290" font-family="Arial, sans-serif" font-size="135" font-weight="bold" fill="#ef9a9a" text-anchor="middle">&#8734;+1</text></svg>`;
       const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcono);
 
       const appleTouch = document.createElement("link");
@@ -693,8 +698,8 @@
         start_url: "./",
         scope: "./",
         display: "standalone",
-        background_color: "#f3e5f5",
-        theme_color: "#38006b",
+        background_color: "#080808",
+        theme_color: "#0a0a0a",
         icons: [
           {
             src: iconUrl,
@@ -739,10 +744,9 @@
     <h1>Anayeli &amp; Julio</h1>
     <div class="simbolo" onclick="pedirClave()">&#8734; + 1 &bull; Desde el 3 de julio de 2017</div>
     <p id="frase-rotativa" class="frase-header" onclick="cambiarFrase()">"Su sonrisa me enamora"</p>
-    <div id="contador-historia" class="contador-tiempo" onclick="lanzarCorazones()">Calculando nuestro tiempo juntos...</div>
     <div class="acciones-header">
       <button class="btn-pill" onclick="recuerdoSorpresa()">&#10024; Recuerdo sorpresa</button>
-      <button class="btn-pill" onclick="lanzarCorazones()">&#128156; Lluvia de corazones</button>
+      <button class="btn-pill" onclick="lanzarCorazones()">&#129293; Lluvia de recuerdos</button>
     </div>
   </header>
 
@@ -784,7 +788,7 @@
     <section id="jugar" class="seccion">
       <div class="encabezado-seccion">
         <h2>Preguntas y Retos</h2>
-        <span class="contador-items">Para los dos &#128156;</span>
+        <span class="contador-items">Para los dos &#128420;</span>
       </div>
 
       <div class="tarjeta-juego">
@@ -808,7 +812,7 @@
       </div>
 
       <div class="marcador-pareja">
-        <span>&#128154; Momentos jugados juntos:</span>
+        <span>&#128420; Momentos jugados juntos:</span>
         <span id="puntos-pareja">0 puntos</span>
       </div>
     </section>
@@ -864,7 +868,7 @@
 
   <nav>
     <button class="activo" onclick="cambiarSeccion('historia', this)">
-      <span class="icono">&#128156;</span>
+      <span class="icono">&#128420;</span>
       Historia
     </button>
     <button onclick="cambiarSeccion('galeria', this)">
@@ -997,30 +1001,8 @@
       mostrarToast("Cambiando frase del d\u00eda \u2728");
     }
 
-    function actualizarContadorTiempo() {
-      const inicio = new Date(2017, 6, 3);
-      const ahora = new Date();
-      let anios = ahora.getFullYear() - inicio.getFullYear();
-      let meses = ahora.getMonth() - inicio.getMonth();
-      let dias = ahora.getDate() - inicio.getDate();
-
-      if (dias < 0) {
-        meses--;
-        const ultimoDiaMesAnterior = new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
-        dias += ultimoDiaMesAnterior;
-      }
-      if (meses < 0) {
-        anios--;
-        meses += 12;
-      }
-
-      const totalDias = Math.max(0, Math.floor((ahora - inicio) / (1000 * 60 * 60 * 24)));
-      document.getElementById("contador-historia").textContent =
-        `\u23f3 ${anios} a\u00f1os, ${meses} meses y ${dias} d\u00edas (${totalDias.toLocaleString()} d\u00edas)`;
-    }
-
     function lanzarCorazones() {
-      const emojis = ["\ud83d\udc9c", "\ud83d\udc9a", "\u2728", "\ud83d\udc96"];
+      const emojis = ["\ud83d\udda4", "\u2764\ufe0f", "\ud83e\udd0d", "\ud83e\udd40"];
       for (let i = 0; i < 20; i++) {
         const span = document.createElement("span");
         span.className = "lluvia-corazon";
@@ -1397,7 +1379,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    actualizarContadorTiempo();
     renderizarDinamicas();
     escucharNube(true);
     setInterval(() => escucharNube(false), 12000);
