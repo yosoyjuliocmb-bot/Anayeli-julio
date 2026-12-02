@@ -156,13 +156,29 @@
       border: 1px solid rgba(166, 28, 36, 0.55);
       padding: 6px 16px;
       border-radius: 20px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: bold;
       color: var(--rojo-claro);
       margin-bottom: 10px;
       cursor: pointer;
       user-select: none;
       transition: transform 0.15s, background 0.2s;
+    }
+
+    .duracion-fija {
+      background: rgba(12, 12, 12, 0.72);
+      border: 1px solid rgba(166, 28, 36, 0.4);
+      border-radius: 16px;
+      padding: 9px 15px;
+      font-size: 0.85rem;
+      color: var(--gris-claro);
+      display: inline-block;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .duracion-fija strong {
+      color: var(--rojo-claro);
     }
 
     .simbolo:active {
@@ -407,7 +423,6 @@
       display: inline-block;
     }
 
-    /* Estilos de la seccion de Juegos (Preguntas y Retos) */
     .tarjeta-juego {
       background: linear-gradient(145deg, #181818, #1f1617);
       border-radius: 20px;
@@ -724,8 +739,8 @@
   <div id="pantalla-bloqueo">
     <div class="caja-bloqueo">
       <h2>Anayeli &amp; Julio</h2>
-      <div class="badge-inf">&#8734; + 1</div>
-      <p>Ingresa la contrase&#241;a para abrir nuestro espacio.</p>
+      <div class="badge-inf">&#128148; &#8734; + 1</div>
+      <p>Archivo de recuerdos &bull; Cap&#237;tulo cerrado.</p>
       <input type="password" id="clave-entrada" placeholder="&#8226;&#8226;&#8226;&#8226;" inputmode="numeric">
       <button onclick="verificarEntrada()">Entrar</button>
       <div id="error-acceso" class="error-acceso"></div>
@@ -742,11 +757,12 @@
 
   <header>
     <h1>Anayeli &amp; Julio</h1>
-    <div class="simbolo" onclick="pedirClave()">&#8734; + 1 &bull; Desde el 3 de julio de 2017</div>
-    <p id="frase-rotativa" class="frase-header" onclick="cambiarFrase()">"Su sonrisa me enamora"</p>
+    <div class="simbolo" onclick="pedirClave()">&#128148; 3 de julio de 2017 &mdash; 29 de noviembre de 2026</div>
+    <div class="duracion-fija">Fueron <strong>3,436 d&#237;as</strong> (9 a&#241;os, 4 meses y 26 d&#237;as) de momentos, cari&#241;o y felicidad. Gracias por todo.</div>
+    <p id="frase-rotativa" class="frase-header" onclick="cambiarFrase()">"Fueron 3,436 d&#237;as de momentos y felicidad. Gracias por todo"</p>
     <div class="acciones-header">
       <button class="btn-pill" onclick="recuerdoSorpresa()">&#10024; Recuerdo sorpresa</button>
-      <button class="btn-pill" onclick="lanzarCorazones()">&#129293; Lluvia de recuerdos</button>
+      <button class="btn-pill" onclick="lanzarCorazones()">&#128148; Lluvia de recuerdos</button>
     </div>
   </header>
 
@@ -788,7 +804,7 @@
     <section id="jugar" class="seccion">
       <div class="encabezado-seccion">
         <h2>Preguntas y Retos</h2>
-        <span class="contador-items">Para los dos &#128420;</span>
+        <span class="contador-items">Archivo &#128148;</span>
       </div>
 
       <div class="tarjeta-juego">
@@ -797,7 +813,7 @@
         <p id="pista-pregunta" class="pista-romantica">Resp&#243;ndansela con calma y mucha ternura.</p>
         <div class="acciones-juego">
           <button class="btn-juego btn-juego-primario" onclick="siguientePregunta()">&#10024; Otra pregunta</button>
-          <button class="btn-juego btn-juego-secundario" onclick="celebrarPregunta()">&#128156; &#161;Me encant&#243;!</button>
+          <button class="btn-juego btn-juego-secundario" onclick="celebrarPregunta()">&#128148; Buen recuerdo</button>
         </div>
       </div>
 
@@ -812,7 +828,7 @@
       </div>
 
       <div class="marcador-pareja">
-        <span>&#128420; Momentos jugados juntos:</span>
+        <span>&#128148; Momentos guardados:</span>
         <span id="puntos-pareja">0 puntos</span>
       </div>
     </section>
@@ -868,7 +884,7 @@
 
   <nav>
     <button class="activo" onclick="cambiarSeccion('historia', this)">
-      <span class="icono">&#128420;</span>
+      <span class="icono">&#128148;</span>
       Historia
     </button>
     <button onclick="cambiarSeccion('galeria', this)">
@@ -895,10 +911,10 @@
     const DB_URL = "https://julio-ana-default-rtdb.firebaseio.com/recuerdos.json";
 
     const frasesAmor = [
-      "\"Su sonrisa me enamora\"",
-      "\"Bellota & Butch en cada detalle\"",
-      "\"Acortando la distancia un latido a la vez\"",
-      "\"Nuestro \u221e + 1 sigue escribi\u00e9ndose\""
+      "\"Fueron 3,436 d\u00edas de momentos y felicidad. Gracias por todo\"",
+      "\"3 de julio de 2017 al 29 de noviembre de 2026: una etapa que se cerr\u00f3 con respeto\"",
+      "\"No se borra lo que fue verdadero, aunque hoy duela tanto el final\"",
+      "\"Recuerdos intactos de un amor real que lleg\u00f3 a su fin\""
     ];
 
     const preguntasPareja = [
@@ -1013,7 +1029,7 @@
         document.body.appendChild(span);
         setTimeout(() => span.remove(), 3500);
       }
-      mostrarToast("Te amo siempre, Ana");
+      mostrarToast("Guardado en el recuerdo \ud83d\udc94");
     }
 
     function renderizarDinamicas() {
@@ -1040,7 +1056,7 @@
 
     function celebrarPregunta() {
       lanzarCorazones();
-      sumarPuntos(1, "Te amo siempre, Ana");
+      sumarPuntos(1, "Recuerdo guardado \ud83d\udc94");
     }
 
     function siguienteReto() {
